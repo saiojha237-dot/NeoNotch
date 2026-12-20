@@ -1,0 +1,62 @@
+name: NeoNotch
+options:
+  bundleIdPrefix: com.neonotch
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "16.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    ENABLE_HARDENED_RUNTIME: YES
+
+targets:
+  NeoNotch:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources/NeoNotch
+        excludes:
+          - Resources/**
+    info:
+      path: Config/Info.plist
+    entitlements:
+      path: Config/NeoNotch.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.neonotch.app
+        PRODUCT_NAME: NeoNotch
+        INFOPLIST_FILE: Config/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Config/NeoNotch.entitlements
+        CODE_SIGN_IDENTITY: "-"
+        GENERATE_INFOPLIST_FILE: NO
+    dependencies:
+      - sdk: AppKit.framework
+      - sdk: SwiftUI.framework
+      - sdk: UserNotifications.framework
+      - sdk: MediaPlayer.framework
+      - sdk: ServiceManagement.framework
+      - sdk: IOKit.framework
+      - sdk: Carbon.framework
+
+  NeoNotchSaver:
+    type: bundle
+    platform: macOS
+    sources:
+      - path: Sources/NeoNotchSaver
+    info:
+      path: Config/Saver-Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.neonotch.saver
+        PRODUCT_NAME: NeoNotchSaver
+        WRAPPER_EXTENSION: saver
+        INFOPLIST_FILE: Config/Saver-Info.plist
+        CODE_SIGN_IDENTITY: "-"
+        INSTALL_PATH: "$(HOME)/Library/Screen Savers"
+        SKIP_INSTALL: NO
+    dependencies:
+      - sdk: ScreenSaver.framework
+      - sdk: SwiftUI.framework
+      - sdk: AppKit.framework
